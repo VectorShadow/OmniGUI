@@ -10,7 +10,7 @@ public class ImageContextProfile {
     private final ImageContextHierarchy hierarchy;
     private final HashMap<Integer, ImageContext> hotkeys;
 
-    private boolean isActive = true;
+    private volatile boolean isActive = true;
 
     private int rgbIgnore = 0xff000000;
 
@@ -50,7 +50,10 @@ public class ImageContextProfile {
         } else {
             //attempt to apply the keypress to the uppermost context in the hierarchy
             //this way contexts with a large number of valid inputs need not hash them all as hotkeys.
-            hierarchy.getUppermost().getSource().input(e);
+            ImageContext uppermost = hierarchy.getUppermost();
+            if (uppermost != null) {
+                uppermost.getSource().input(e);
+            }
         }
     }
 
@@ -73,7 +76,8 @@ public class ImageContextProfile {
                 try {
                     Thread.sleep(Math.max(16, repaintInterval));
                 } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
+                    Thread.currentThread().interrupt();
+                    throw new RuntimeException("Repaint daemon interrupted", e);
                 }
                 gui.clearCanvas();
                 paint(gui);

@@ -35,7 +35,11 @@ public class TextImager {
     }
 
     private static JLabel createRenderLabel(int height, Color fg, Color bg) {
-        Font font = new Font(fontName, fontStyle, (int)(height * FONT_FACTOR));
+        return createRenderLabel(height, fg, bg, fontName, fontStyle);
+    }
+
+    private static JLabel createRenderLabel(int height, Color fg, Color bg, String resolvedFontName, int resolvedFontStyle) {
+        Font font = new Font(resolvedFontName, resolvedFontStyle, (int)(height * FONT_FACTOR));
         JLabel label = new JLabel();
         label.setOpaque(true);
         label.setFont(font);
@@ -45,7 +49,11 @@ public class TextImager {
     }
 
     private static BufferedImage imageWord(String word, int lineHeight, Color fg, Color bg) {
-        JLabel label = createRenderLabel(lineHeight, fg, bg);
+        return imageWord(word, lineHeight, fg, bg, fontName, fontStyle);
+    }
+
+    private static BufferedImage imageWord(String word, int lineHeight, Color fg, Color bg, String resolvedFontName, int resolvedFontStyle) {
+        JLabel label = createRenderLabel(lineHeight, fg, bg, resolvedFontName, resolvedFontStyle);
         FontMetrics fm = label.getFontMetrics(label.getFont());
         int lineWidth = fm.stringWidth(word);
         BufferedImage result = new BufferedImage(lineWidth, lineHeight, BufferedImage.TYPE_INT_RGB);
@@ -56,6 +64,10 @@ public class TextImager {
     }
 
     private static void composeImage(String text, int lineHeight, Color fg, Color bg, BufferedImage img) {
+        composeImage(text, lineHeight, fg, bg, img, fontName, fontStyle);
+    }
+
+    private static void composeImage(String text, int lineHeight, Color fg, Color bg, BufferedImage img, String resolvedFontName, int resolvedFontStyle) {
         ArrayList<String> allWords = tokenize(text);
         int lineIndex = 0;
         int pixelOffset = 0;
@@ -68,7 +80,7 @@ public class TextImager {
             if (word.equals(SPC) && pixelOffset == 0) {
                 continue; //ignore leading spaces
             }
-            BufferedImage wordImage = imageWord(word.equals(TAB) ? TAB_ALIAS : word, lineHeight, fg, bg);
+            BufferedImage wordImage = imageWord(word.equals(TAB) ? TAB_ALIAS : word, lineHeight, fg, bg, resolvedFontName, resolvedFontStyle);
             if (wordImage.getWidth() > img.getWidth()) {
                 throw new IllegalArgumentException(
                         "Individual token " + word + " exceeds image width limit(" + img.getWidth() + ")."
@@ -118,7 +130,9 @@ public class TextImager {
                 config.getTextAreaDimension().height,
                 BufferedImage.TYPE_INT_RGB
         );
-        composeImage(text, config.getLineHeight(), config.getTextForegroundColor(), config.getTextBackgroundColor(), result);
+        String resolvedFontName = config.getFontName().orElse(fontName);
+        int resolvedFontStyle = config.getFontStyle().orElse(fontStyle);
+        composeImage(text, config.getLineHeight(), config.getTextForegroundColor(), config.getTextBackgroundColor(), result, resolvedFontName, resolvedFontStyle);
         return result;
     }
 

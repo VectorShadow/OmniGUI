@@ -50,6 +50,9 @@ public class ScrollableMenuTextDialogImageSource extends InteractiveTextDialogIm
             if (SRC.optionNames == null) {
                 throw new IllegalArgumentException("Number of options must be > 0.");
             }
+            if (((ScrollableMenuTextDialogImageSource)SRC).optionExecutions == null) {
+                throw new IllegalStateException("Option executions must be set before building.");
+            }
             return (ScrollableMenuTextDialogImageSource) super.build();
         }
 

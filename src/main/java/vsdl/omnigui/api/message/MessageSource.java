@@ -1,6 +1,6 @@
 package vsdl.omnigui.api.message;
 
-import org.vsdl.common.mmo.comm.Message;
+import vsdl.omnigui.api.message.Message;
 
 public interface MessageSource {
     void addMessenger(Messenger messenger);

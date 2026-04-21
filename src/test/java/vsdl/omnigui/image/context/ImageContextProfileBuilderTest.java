@@ -9,12 +9,12 @@ import static vsdl.omnigui.fixtures.ImageContextFixture.getImageContext;
 public class ImageContextProfileBuilderTest {
 
     @Test
-    void testBuildWithoutData() {
+    void shouldThrowWhenBuiltWithNoContextAppended() {
         assertThrows(IllegalStateException.class, () -> ImageContextProfileBuilder.start().build());
     }
 
     @Test
-    void testAppendContextWithoutHotkeys() {
+    void shouldSetUppermostContextAndHaveNoHotkeyWhenBuiltWithSingleContextAndNoHotkeys() {
         ImageContext expectedContext = ImageContextFixture.getImageContext();
         ImageContextProfile icp = ImageContextProfileBuilder.start().appendImageContext(expectedContext).build();
         assertEquals(expectedContext, icp.getHierarchy().getUppermost());
@@ -22,13 +22,13 @@ public class ImageContextProfileBuilderTest {
     }
 
     @Test
-    void testAppendContextWithHotkeys() {
+    void shouldRegisterHotkeyWhenContextAppendedWithHotkey() {
         ImageContextProfile icp = ImageContextProfileBuilder.start().appendImageContext(getImageContext(), 1).build();
         assertFalse(icp.getHotkeys().isEmpty());
     }
 
     @Test
-    void testOverrideTransparency() {
+    void shouldSetRgbIgnoreWhenTransparencyOverrideIsProvided() {
         int expectedRGBIgnore = 1;
         ImageContextProfile icp = ImageContextProfileBuilder.start()
                 .appendImageContext(getImageContext(), 1)
@@ -38,7 +38,7 @@ public class ImageContextProfileBuilderTest {
     }
 
     @Test
-    void testOverrideTransparencyWithoutContext() {
+    void shouldThrowWhenTransparencyOverriddenWithNoContextAppended() {
         assertThrows(IllegalStateException.class, () -> ImageContextProfileBuilder.start()
                 .overrideTransparency(1)
                 .build());

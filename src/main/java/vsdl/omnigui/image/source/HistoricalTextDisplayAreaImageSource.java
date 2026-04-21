@@ -1,6 +1,6 @@
 package vsdl.omnigui.image.source;
 
-import org.vsdl.common.mmo.comm.Message;
+import vsdl.omnigui.api.message.Message;
 import vsdl.omnigui.api.message.MessageDestination;
 
 import java.awt.*;
