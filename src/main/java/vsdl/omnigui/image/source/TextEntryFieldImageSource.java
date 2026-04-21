@@ -1,6 +1,6 @@
 package vsdl.omnigui.image.source;
 
-import org.vsdl.common.mmo.comm.Message;
+import vsdl.omnigui.api.message.Message;
 import vsdl.omnigui.api.message.MessageSource;
 import vsdl.omnigui.api.message.Messenger;
 import vsdl.omnigui.api.util.KeyboardUtils;

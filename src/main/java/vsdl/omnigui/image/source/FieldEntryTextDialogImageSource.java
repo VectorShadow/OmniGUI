@@ -53,6 +53,9 @@ public class FieldEntryTextDialogImageSource extends InteractiveTextDialogImageS
             if (SRC.optionNames == null || SRC.optionCount == 0) {
                 throw new IllegalArgumentException("Number of input fields must be > 0.");
             }
+            if (((FieldEntryTextDialogImageSource)SRC).inputSizeLimits == null) {
+                throw new IllegalStateException("Field character limits must be set before building.");
+            }
             if (((FieldEntryTextDialogImageSource)SRC).inputSizeLimits.length != SRC.optionCount ||
                     SRC.optionEnabledStates.length != SRC.optionCount
             ) {

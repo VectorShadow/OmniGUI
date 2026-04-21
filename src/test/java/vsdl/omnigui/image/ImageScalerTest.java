@@ -7,10 +7,12 @@ import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class ImageScalerTest {
 
     @Test
-    public void testDescalePixelCoordinate() {
+    public void shouldDescaleCoordinateProportionallyToSourceTargetRatio() {
         int sourceHeight = 90;
         int sourceWidth = 160;
         int targetHeight = 50;
@@ -19,21 +21,23 @@ public class ImageScalerTest {
         BufferedImage targetImage = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_RGB);
         Point scaledPoint = new Point(80, 45);
         Point sourcePoint = ImageScaler.descalePixelCoordinate(sourceImage, targetImage, scaledPoint);
-        assert sourcePoint.x == 40 && sourcePoint.y == 25;
+        assertEquals(40, sourcePoint.x);
+        assertEquals(25, sourcePoint.y);
     }
 
     @Test
-    public void testGetMouseEventCoordinates() {
+    public void shouldReturnMouseEventCoordinates() {
         int x = 15;
         int y = 22;
         MouseEvent mouseEvent =
                 new MouseEvent(new OmniPanel(false), 0, 0L, 0, x, y, 0, false);
         Point p = ImageScaler.getMouseEventCoordinates(mouseEvent);
-        assert p.x == x && p.y == y;
+        assertEquals(x, p.x);
+        assertEquals(y, p.y);
     }
 
     @Test
-    public void testScaleImage() {
+    public void shouldScaleImageToTargetDimensions() {
         int sourceHeight = 90;
         int sourceWidth = 160;
         int targetHeight = 50;
@@ -41,6 +45,7 @@ public class ImageScalerTest {
         BufferedImage sourceImage = new BufferedImage(sourceWidth, sourceHeight, BufferedImage.TYPE_INT_RGB);
         BufferedImage targetImage = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_RGB);
         BufferedImage destinationImage = ImageScaler.resize(sourceImage, targetImage);
-        assert destinationImage.getHeight() == targetHeight && destinationImage.getWidth() == targetWidth;
+        assertEquals(targetHeight, destinationImage.getHeight());
+        assertEquals(targetWidth, destinationImage.getWidth());
     }
 }

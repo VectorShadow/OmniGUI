@@ -19,19 +19,19 @@ public class GuiTest {
     }
 
     @Test
-    public void testAddEventListenerBeforeFrameCreation() {
+    public void shouldThrowWhenEventListenerAddedBeforeFrameCreation() {
         assertThrows(IllegalStateException.class, () -> g.addEventListener(new BoundEventListener() {}));
     }
 
     @Test
-    public void testAddUnsupportedEventListener() {
+    public void shouldThrowWhenUnsupportedEventListenerAdded() {
         g.createFrame(false, null, null);
         assertThrows(IllegalArgumentException.class, () -> g.addEventListener(new BoundEventListener() {}));
         g.close();
     }
 
     @Test
-    public void testAddSupportedEventListeners() {
+    public void shouldBindListenersToGuiAndFrameWhenSupported() {
         BoundEventListener k = ListenerProvider.getFullscreenToggleKeyListener();
         BoundEventListener m = ListenerProvider.getCoordinateLocatorMouseListener();
         BoundEventListener w = ListenerProvider.getDefaultCloseWindowListener();
